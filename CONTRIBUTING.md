@@ -11,12 +11,13 @@ For developers and agents working on this native app. Use macOS 26+, Xcode with 
 ## Commands
 
 ```sh
+just setup
 just build
 just test
 just bundle
 ```
 
-`just check` runs tests and bundles a release build. Swift and Objective-C warnings are errors. `just run` bundles and opens the app; it stays open until its last main window closes. There is no text-mode interface.
+`just setup` confirms the Swift toolchain and resolves package dependencies. `just clean` removes the ignored build outputs listed in `.cleanup` and scratch files in `.tmp/` older than a day. `just check` runs tests and bundles a release build. Swift and Objective-C warnings are errors. `just run` bundles and opens the app; it stays open until its last main window closes. There is no text-mode interface.
 
 `just screenshot` regenerates the README screenshot, `docs/images/designer.png`, from a fixed setup: the Blur preset over the dark Desktop scene on the Sonoma wallpaper, with the Blur inspector open. Rerun it after visible UI changes. `just capture` creates and closes its own native test window and captures all six inspectors under `.tmp/verification/`. Screen Recording permission for the invoking terminal is required for captures; the regular tests do not capture the screen. View bitmap caching does not capture compositor glass, so visual verification uses window screenshots.
 
