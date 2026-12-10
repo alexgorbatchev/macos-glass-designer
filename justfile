@@ -49,6 +49,14 @@ screenshot:
 
 check: test bundle
 
+# Build the release commit, then sign, notarize and staple its Apple Silicon disk image.
+release-build version:
+    scripts/release.sh build "{{ version }}"
+
+# Push the release tag if needed and publish the built disk image as a GitHub release.
+release-publish version notes:
+    scripts/release.sh publish "{{ version }}" "{{ notes }}"
+
 # Remove ignored, reinstallable outputs and expired scratch files.
 clean:
     #!/bin/sh

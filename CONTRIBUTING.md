@@ -21,6 +21,16 @@ just bundle
 
 `just screenshot` regenerates the README screenshot, `docs/images/designer.png`, from a fixed setup: the Blur preset over the dark Desktop scene on the Sonoma wallpaper, with the Blur inspector open. Rerun it after visible UI changes. `just capture` creates and closes its own native test window and captures all six inspectors under `.tmp/verification/`. Screen Recording permission for the invoking terminal is required for captures; the regular tests do not capture the screen. View bitmap caching does not capture compositor glass, so visual verification uses window screenshots.
 
+## Releasing
+
+Releases are built, notarized and published from an Apple Silicon Mac; GitHub only stores them. It needs `just`, `jq`, `gh` signed in to GitHub, a Developer ID Application identity in the keychain, and a `notarytool` keychain profile named `AppleNotarization` (`NOTARY_PROFILE` and `NOTARY_KEYCHAIN` choose other credentials, `SIGNING_IDENTITY` another identity).
+
+1. Set `CFBundleShortVersionString` and increase `CFBundleVersion` in `Resources/Info.plist`, then commit and push to `main`.
+2. `just release-build <version>` checks out the release commit in a temporary worktree, runs `just check` there, signs the app with the hardened runtime, notarizes and staples it, then does the same for its disk image and checks both with Gatekeeper. The release commit is origin's `v<version>` tag when it exists, otherwise `HEAD`, which must already be on `origin/main`. The disk image and its checksum file land in `dist/release/<version>/`, with Apple's submission records and logs in its `notary/` folder; resume an interrupted wait with `xcrun notarytool wait <id>` rather than submitting again. Keep the screen unlocked while the native tests run.
+3. Write the release notes as a `## Summary` of user-visible changes, then `just release-publish <version> <notes.md>`. It pushes an annotated `v<version>` tag at the built commit when origin lacks one, creates the GitHub release with the disk image and checksum file, then downloads both again and checks them. It refuses an existing release and never moves a tag.
+
+A failed step publishes nothing; fix it and rerun that step.
+
 ## Structure and contracts
 
 - `Sources/GlassDesign/GlassParameters.swift` is the Codable recipe and `GlassDocument`, which checks `schemaVersion` before decoding the fields and reports decoding failures by field path. Bump `currentSchemaVersion` for any incompatible recipe change; older versions are rejected, not migrated. `GlassCatalog.swift` defines known controls and ranges. Update validation and export tests with any recipe change.

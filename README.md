@@ -32,11 +32,11 @@
 
 # Installation
 
-1. Download the `macos-glass-designer-<version>-macos-arm64.zip` app archive from the [latest GitHub release](https://github.com/alexgorbatchev/macos-glass-designer/releases/latest). The prebuilt app requires an Apple Silicon Mac with macOS 26 or later.
-2. Double-click the ZIP in Finder to extract `macOS Glass Designer.app`.
-3. Drag the app to `/Applications`, then open it.
+1. Download the `macos-glass-designer-<version>-macos-arm64.dmg` disk image from the [latest GitHub release](https://github.com/alexgorbatchev/macos-glass-designer/releases/latest). The prebuilt app requires an Apple Silicon Mac with macOS 26 or later.
+2. Open the disk image and drag `macOS Glass Designer.app` onto the `Applications` shortcut beside it.
+3. Open the app from `/Applications`.
 
-The notarized app is signed with a Developer ID certificate and includes Apple's notarization ticket.
+The disk image and the app inside it are signed with a Developer ID certificate, notarized by Apple, and carry their notarization tickets.
 
 Developer setup is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
